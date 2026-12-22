@@ -1,0 +1,44 @@
+tags:
+  - 2. Modul Utama MySQL: Katalog Tanaman (CRUD + Pagination)
+summary: Menambahkan data tanaman baru ke lahan (Khusus Admin)
+description: Memerlukan header Authorization Bearer Token dengan peran admin. Spesifikasi ini dimuat dari berkas YAML eksternal app/docs/tanaman_create.yml.
+security:
+  - BearerAuth: []
+requestBody:
+  required: true
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - lahan_id
+          - nama_tanaman
+          - varietas
+          - tanggal_tanam
+        properties:
+          lahan_id:
+            type: integer
+            example: 1
+          nama_tanaman:
+            type: string
+            example: Jagung Hibrida
+          varietas:
+            type: string
+            example: Bisi 18
+          tanggal_tanam:
+            type: string
+            example: "2026-12-22"
+          status_tumbuh:
+            type: string
+            example: Masa Tanam
+responses:
+  201:
+    description: Data tanaman berhasil ditambahkan ke database
+  400:
+    description: Payload JSON tidak lengkap
+  401:
+    description: Token JWT tidak dikirim atau tidak valid
+  403:
+    description: Akses ditolak (bukan role admin)
+  404:
+    description: Lahan ID tidak ditemukan
